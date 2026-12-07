@@ -27,42 +27,218 @@ p{margin:0 0 16px}a{color:var(--blue)}pre,.scroll{overflow-x:auto}code{overflow-
 <body>
 
 <style>
-.hero{overflow:hidden;background:var(--pond);color:#f3fbfb;padding:clamp(32px,5vw,64px) max(4vw,16px) 0;text-align:center}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,light-dark(#16707c,#0f4a53) 0%,var(--pond) 62%);color:#f3fbfb;padding:clamp(32px,5vw,64px) max(4vw,16px) 0;text-align:center}
+.hero > *:not(.sky){position:relative;z-index:1}
+.sky{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 .hero h1{font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-.01em}
+.hero h1 span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.3,1.25) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}.hero h1 span:nth-child(4){animation-delay:.36s;color:var(--yellow)}
+@keyframes rise{from{opacity:0;transform:translateY(28px) rotate(-4deg)}to{opacity:1;transform:none}}
 .hero .sub{font-size:clamp(17px,2.2vw,21px);max-width:640px;margin:14px auto 0;color:#cfe8e8}
 .hero .by{font-size:14px;color:#a9d0d0;margin-top:10px}
 .scene{display:block;width:100%;max-width:1100px;margin:22px auto 0;height:auto}
-.pine{animation:drop 4.5s ease-in infinite}
-@keyframes drop{0%,12%{transform:translateY(0);opacity:1}55%{transform:translateY(74px);opacity:1}70%,100%{transform:translateY(74px);opacity:0}}
+.hero-foot{background:#2f6e44;margin:0 calc(-1 * max(4vw,16px));padding:4px max(4vw,16px) 14px}
+.cap{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(18px,2.4vw,24px);color:#fff;min-height:1.5em;margin:0 0 8px;transition:opacity .3s}
+.cap.out{opacity:0}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;font-size:13px;color:#cfe8cf}
+.hero-row .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff8a7a;margin-right:6px;vertical-align:0}
+.hero-pause{font:inherit;font-size:13px;min-height:36px;padding:4px 14px;border-radius:999px;border:1.5px solid #8fc29d;background:transparent;color:#fff;cursor:pointer}
+.hero-pause:hover{background:#3c8452}.hero-pause:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hero-pause{display:none}}
 .note{background:var(--tale);color:var(--muted);font-size:14px;text-align:center;padding:12px 16px;margin:0}
 </style>
-<header class="hero">
-  <h1>Who Kicks the Cat?</h1>
+<header class="hero" id="hero">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <h1><span>Who</span> <span>Kicks</span> <span>the</span> <span>Cat?</span></h1>
   <p class="sub">We followed 20,506 attacks between Reddit communities to find out whether a kicked community goes on to kick others.</p>
   <p class="by">Team ADAptive · Applied Data Analysis, EPFL · 2026</p>
-  <svg class="scene" viewBox="0 0 1000 340" overflow="visible" role="img" aria-label="Patrick drops a pinecone from a tree onto Jeremy, Jeremy pushes Bobby into the pond, Bobby turns to Mittens the cat on the wall">
+  <svg class="scene" id="scene" viewBox="0 0 1000 340" overflow="visible" role="img" aria-label="Patrick drops a pinecone on Jeremy, Jeremy shoves Bobby into the pond, and a question mark hangs between Bobby and Mittens the cat on the wall">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a7a"/></marker></defs>
+    <g id="clouds" fill="#fff" opacity=".14">
+      <g id="cloud1" transform="translate(120 40)"><circle r="18"/><circle cx="22" cy="-8" r="23"/><circle cx="46" r="16"/><rect y="0" width="46" height="16"/></g>
+      <g id="cloud2" transform="translate(640 78)"><circle r="14"/><circle cx="18" cy="-7" r="18"/><circle cx="36" r="12"/><rect y="0" width="36" height="12"/></g>
+    </g>
+    <g id="hills"><path d="M-2000 262 H40 Q200 196 370 234 T720 224 T1080 230 H3000 V272 H-2000Z" fill="#1f6b4f"/></g>
     <rect x="-2000" y="262" width="5000" height="120" fill="#2f6e44"/>
     <path d="M-2000 262 H0 Q250 240 500 258 T1000 250 H3000 V270 H-2000Z" fill="#3c8452"/>
     <rect x="118" y="120" width="30" height="150" rx="6" fill="#6b4a2f"/>
     <path d="M146 176 L262 150" stroke="#6b4a2f" stroke-width="12" stroke-linecap="round"/>
     <circle cx="132" cy="96" r="72" fill="#245c35"/><circle cx="74" cy="142" r="46" fill="#2a6a3d"/><circle cx="196" cy="128" r="50" fill="#2a6a3d"/>
-    <g><circle cx="238" cy="124" r="12" fill="#f2c9a0"/><rect x="226" y="136" width="24" height="24" rx="7" fill="#e8b04b"/><path d="M231 160v16M245 160v16" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/></g>
-    <g class="pine"><ellipse cx="262" cy="172" rx="8" ry="11" fill="#9a6431"/><path d="M255 168h14M255 174h14M257 180h10" stroke="#6b4320" stroke-width="2"/></g>
-    <g><circle cx="270" cy="210" r="13" fill="#f2c9a0"/><rect x="257" y="223" width="26" height="34" rx="8" fill="#5a9fd0"/><path d="M262 257v12M278 257v12" stroke="#5a9fd0" stroke-width="6" stroke-linecap="round"/>
-      <path d="M300 266 l18 -6 l-12 14z" fill="#e7b46a"/><ellipse cx="320" cy="266" rx="12" ry="5" fill="#f4a6b8"/></g>
+    <g><circle cx="238" cy="124" r="12" fill="#f2c9a0"/><rect x="226" y="136" width="24" height="24" rx="7" fill="#e8b04b"/><path d="M231 160v16M245 160v16" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/><path d="M247 142 L257 145" stroke="#e8b04b" stroke-width="5" stroke-linecap="round"/></g>
+    <text id="haha" x="176" y="124" font-family="Fredoka, sans-serif" font-size="15" font-style="italic" fill="#ffe9a8" text-anchor="middle" opacity="0">ha ha!</text>
     <ellipse cx="610" cy="292" rx="130" ry="30" fill="#8fd0e0"/><ellipse cx="610" cy="288" rx="104" ry="18" fill="#a9dcea"/>
-    <g><circle cx="612" cy="276" r="12" fill="#f2c9a0"/><path d="M596 270 l-12 -18M628 270 l12 -18" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#e9f8fc" stroke-width="2"><ellipse id="rip1" cx="612" cy="284" rx="20" ry="5" opacity="0"/><ellipse id="rip2" cx="612" cy="284" rx="20" ry="5" opacity="0"/></g>
+    <g id="duck1" transform="translate(535 288)"><ellipse rx="9" ry="6" fill="#fff"/><circle cx="7" cy="-6" r="4.5" fill="#fff"/><path d="M11 -6.5 l5 1.5 l-5 1.5z" fill="#f29b38"/></g>
+    <g id="duck2" transform="translate(690 290) scale(-1 1)"><ellipse rx="9" ry="6" fill="#fff"/><circle cx="7" cy="-6" r="4.5" fill="#fff"/><path d="M11 -6.5 l5 1.5 l-5 1.5z" fill="#f29b38"/></g>
+    <g id="jer"><circle cx="270" cy="210" r="13" fill="#f2c9a0"/><circle id="jerRed" cx="270" cy="210" r="13" fill="#ff8a7a" opacity="0"/><rect x="257" y="223" width="26" height="34" rx="8" fill="#5a9fd0"/><path d="M262 257v12M278 257v12" stroke="#5a9fd0" stroke-width="6" stroke-linecap="round"/>
+      <path id="puffs" d="M258 192 l-6 -8 M270 188 v-10 M282 192 l6 -8" stroke="#ff8a7a" stroke-width="3" stroke-linecap="round" opacity="0"/></g>
+    <g id="ice" transform="translate(318 260) rotate(110)"><path d="M-6 0 L6 0 L0 16z" fill="#e7b46a"/><circle cy="-4" r="7" fill="#f4a6b8"/></g>
+    <g id="bobStand" transform="translate(528 266)" opacity="0"><path d="M-6 0 v-14 M6 0 v-14" stroke="#9b7fd1" stroke-width="6" stroke-linecap="round"/><rect x="-12" y="-44" width="24" height="32" rx="8" fill="#9b7fd1"/><circle cy="-56" r="12" fill="#f2c9a0"/><path d="M10 -36 l14 6" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/></g>
+    <g id="bobPond"><circle cx="612" cy="276" r="12" fill="#f2c9a0"/><path d="M596 270 l-12 -18M628 270 l12 -18" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>
       <path d="M578 282 q8 -12 16 0M630 282 q8 -12 16 0" stroke="#fff" stroke-width="3" fill="none"/></g>
+    <g id="drops" fill="#d6f2fa"></g>
     <rect x="820" y="206" width="120" height="58" fill="#b5654a"/><path d="M820 225h120M820 245h120M850 206v19M900 206v19M870 225v20M920 225v20M840 245v19M890 245v19" stroke="#8f4a34" stroke-width="2"/>
     <g><ellipse cx="878" cy="192" rx="22" ry="15" fill="#404448"/><circle cx="902" cy="176" r="11" fill="#404448"/><path d="M894 168 l3 -10 l6 8zM905 166 l6 -9 l3 10z" fill="#404448"/>
-      <path d="M856 194 q-18 6 -10 -16" stroke="#404448" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="906" cy="175" r="1.8" fill="#f3d36a"/></g>
-    <g fill="none" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ah)">
-      <path d="M272 168 Q300 180 282 196"/><path d="M300 222 Q440 150 590 258"/><path d="M640 262 Q760 140 864 176"/></g>
+      <path id="tail" d="M856 194 q-18 6 -10 -16" stroke="#404448" stroke-width="5" fill="none" stroke-linecap="round"/><circle id="eye" cx="906" cy="175" r="1.8" fill="#f3d36a"/></g>
+    <g fill="none" stroke="#ff8a7a" stroke-width="3" stroke-dasharray="7 7">
+      <path id="arc1" d="M258 146 Q296 120 274 190" marker-end="url(#ah)"/><path id="arc2" d="M298 214 Q420 120 592 262" marker-end="url(#ah)"/><path id="arc3" d="M640 262 Q706 195 767 176"/></g>
+    <circle id="tip" r="6" fill="#ff8a7a" stroke="#fff" stroke-width="2" opacity="0"/>
+    <g id="pine" transform="translate(232 258) rotate(700)"><ellipse rx="8" ry="11" fill="#9a6431"/><path d="M-7 -4h14M-7 2h14M-5 8h10" stroke="#6b4320" stroke-width="2"/></g>
+    <g id="bonk" transform="translate(320 172)" opacity="0"><polygon points="0.0,-35.9 8.0,-23.4 23.0,-31.1 21.9,-17.1 39.8,-17.9 29.9,-6.3 46.0,0.0 29.9,6.3 39.8,17.9 21.9,17.1 23.0,31.1 8.0,23.4 0.0,35.9 -8.0,23.4 -23.0,31.1 -21.9,17.1 -39.8,17.9 -29.9,6.3 -46.0,0.0 -29.9,-6.3 -39.8,-17.9 -21.9,-17.1 -23.0,-31.1 -8.0,-23.4" fill="#ffd34d" stroke="#14262b" stroke-width="2"/>
+      <text y="7" font-family="Fredoka, sans-serif" font-weight="600" font-size="19" fill="#b3261e" text-anchor="middle">BONK!</text></g>
+    <g id="splash" transform="translate(716 232)" opacity="0"><polygon points="0.0,-42.1 9.3,-27.1 27.0,-36.5 25.5,-19.9 46.8,-21.1 34.8,-7.3 54.0,0.0 34.8,7.3 46.8,21.1 25.5,19.9 27.0,36.5 9.3,27.1 0.0,42.1 -9.3,27.1 -27.0,36.5 -25.5,19.9 -46.8,21.1 -34.8,7.3 -54.0,0.0 -34.8,-7.3 -46.8,-21.1 -25.5,-19.9 -27.0,-36.5 -9.3,-27.1" fill="#d8f3fa" stroke="#14262b" stroke-width="2"/>
+      <text y="7" font-family="Fredoka, sans-serif" font-weight="600" font-size="18" fill="#0f5560" text-anchor="middle">SPLASH!</text></g>
+    <text id="q" x="0" y="0" transform="translate(776 160)" font-family="Fredoka, sans-serif" font-weight="600" font-size="56" fill="#ffd34d" stroke="#14262b" stroke-width="2" paint-order="stroke" text-anchor="middle">?</text>
     <g font-family="Fredoka, sans-serif" font-size="17" fill="#e9f7f7" text-anchor="middle">
       <text x="238" y="102">Patrick</text><text x="270" y="300">Jeremy</text><text x="612" y="330">Bobby</text><text x="880" y="290">Mittens</text></g>
   </svg>
+  <div class="hero-foot">
+    <p class="cap" id="cap" aria-hidden="true">Will Bobby take it out on Mittens?</p>
+    <div class="hero-row"><span><i class="dot"></i>In the sky: links between Reddit communities. About 1 in 10 is hostile and flashes red.</span><button type="button" class="hero-pause" id="heroPause" aria-pressed="false" hidden>Pause animation</button></div>
+  </div>
 </header>
+<script>
+{
+  const hero = document.getElementById("hero"), $ = id => document.getElementById(id);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const L = 13;                                   // one loop of the tale, in seconds
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+  const eIn = u => u * u, eOut = u => 1 - (1 - u) * (1 - u), eIO = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const pop = u => u <= 0 ? 0 : u < .4 ? 1.25 * eOut(u / .4) : 1.25 - .25 * eOut((u - .4) / .6);
+  const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
+
+  const arcs = ["arc1", "arc2", "arc3"].map(id => { const p = $(id); return { p, len: p.getTotalLength(), marker: p.getAttribute("marker-end") }; });
+  const drawArc = (a, frac, alpha) => {
+    if (frac >= 1) a.p.setAttribute("stroke-dasharray", "7 7");
+    else if (frac <= 0) a.p.setAttribute("stroke-dasharray", `0 ${a.len + 20}`);
+    else { const s = frac * a.len, n = Math.floor(s / 14); a.p.setAttribute("stroke-dasharray", "7 7 ".repeat(n) + `${Math.min(7, s - n * 14)} ${a.len + 20}`); }
+    if (a.marker) { if (frac >= 1) a.p.setAttribute("marker-end", a.marker); else a.p.removeAttribute("marker-end"); }
+    a.p.setAttribute("opacity", alpha);
+  };
+  const at = (a, frac) => a.p.getPointAtLength(frac * a.len);
+  let fHit = .8, best = 1e9;
+  for (let k = 0; k <= 200; k++) { const q = at(arcs[1], k / 200), d = Math.hypot(q.x - 518, q.y - 210); if (d < best) { best = d; fHit = k / 200; } }
+
+  // splash droplets
+  const drops = Array.from({ length: 9 }, (_, i) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 3.5); c.setAttribute("opacity", 0); $("drops").appendChild(c);
+    const ang = (-160 + i * 17.5) * Math.PI / 180; return { c, vx: Math.cos(ang) * (70 + (i % 3) * 18), vy: Math.sin(ang) * (90 + (i % 2) * 25) }; });
+
+  const caps = ["Patrick drops a pinecone on Jeremy.", "Jeremy takes it out on Bobby.", "Will Bobby take it out on Mittens?", "We followed 20,506 attacks to find out. Scroll down."];
+  let capIdx = 2, capTimer = null;
+  const caption = i => { if (i === capIdx) return; capIdx = i; const el = $("cap"); el.classList.add("out"); clearTimeout(capTimer); capTimer = setTimeout(() => { el.textContent = caps[i]; el.classList.remove("out"); }, 260); };
+
+  const frame = t => {
+    const fadeAll = 1 - seg(t, 11.6, 12.2);
+    // 1. Patrick's pinecone: flight along arc 1, bounce off Jeremy, rest on the grass
+    const a1 = arcs[0], hand = at(a1, 0); let pine;
+    if (t < 1) pine = [hand.x, hand.y, 0, 1];
+    else if (t < 1.5) { const u = eIn(seg(t, 1, 1.5)), p = at(a1, u); pine = [p.x, p.y, 220 * u, 1]; }
+    else if (t < 2.2) { const u = seg(t, 1.5, 2.2); pine = [lerp(274, 232, u), lerp(190, 258, u) - 200 * u * (1 - u), 220 + 480 * u, 1]; }
+    else if (t < 12.4) pine = [232, 258, 700, 1 - seg(t, 11.8, 12.3)];
+    else pine = [hand.x, hand.y, 0, seg(t, 12.4, 13)];
+    set($("pine"), { transform: `translate(${pine[0].toFixed(1)} ${pine[1].toFixed(1)}) rotate(${pine[2].toFixed(0)})`, opacity: pine[3].toFixed(2) });
+    drawArc(a1, t < 1 ? 0 : t < 1.5 ? eIn(seg(t, 1, 1.5)) : t < 12.2 ? 1 : 0, fadeAll);
+    set($("bonk"), { transform: `translate(320 172) scale(${pop(seg(t, 1.5, 1.85)).toFixed(3)})`, opacity: t < 1.5 ? 0 : (1 - seg(t, 2.3, 2.6)).toFixed(2) });
+    set($("haha"), { opacity: (seg(t, 1.9, 2.1) * (1 - seg(t, 2.9, 3.2))).toFixed(2), transform: `translate(0 ${(-6 * seg(t, 1.9, 3.2)).toFixed(1)})` });
+    // Jeremy reels, drops his ice cream, goes red
+    const wob = t > 1.5 && t < 2.1 ? 4 * Math.sin((t - 1.5) * 45) * (1 - seg(t, 1.5, 2.1)) : 0;
+    $("jer").setAttribute("transform", `translate(${wob.toFixed(2)} 0)`);
+    const red = seg(t, 2.5, 2.9) * (1 - seg(t, 5.6, 6.2));
+    $("jerRed").setAttribute("opacity", (.6 * red).toFixed(2));
+    $("puffs").setAttribute("opacity", (red * (.65 + .35 * Math.sin(t * 18))).toFixed(2));
+    let ice;
+    if (t < 1.55) ice = [292, 226, 0, t < .4 ? 1 : 1];
+    else if (t < 2) { const u = eIn(seg(t, 1.55, 2)); ice = [lerp(292, 318, u), lerp(226, 260, u), 110 * u, 1]; }
+    else if (t < 12.3) ice = [318, 260, 110, 1 - seg(t, 11.9, 12.3)];
+    else ice = [292, 226, 0, seg(t, 12.5, 13)];
+    set($("ice"), { transform: `translate(${ice[0].toFixed(1)} ${ice[1].toFixed(1)}) rotate(${ice[2].toFixed(0)})`, opacity: ice[3].toFixed(2) });
+    // 2. Jeremy's shove travels along arc 2 and tips Bobby into the pond
+    const a2 = arcs[1], f2 = t < 4.1 ? fHit * eIO(seg(t, 3.3, 4.1)) : lerp(fHit, 1, eIn(seg(t, 4.1, 4.55)));
+    drawArc(a2, t < 12.2 ? f2 : 0, fadeAll);
+    let bob;
+    if (t < 4.1) bob = [528, 266, 0, t > 12.4 ? seg(t, 12.4, 12.9) : 1];
+    else if (t < 4.55) { const u = eIn(seg(t, 4.1, 4.55)); bob = [lerp(528, 596, u), 266 + 18 * u - 50 * u * (1 - u), 80 * u, 1 - seg(t, 4.35, 4.55)]; }
+    else bob = [528, 266, 0, t > 12.4 ? seg(t, 12.4, 12.9) : 0];
+    set($("bobStand"), { transform: `translate(${bob[0].toFixed(1)} ${bob[1].toFixed(1)}) rotate(${bob[2].toFixed(0)})`, opacity: bob[3].toFixed(2) });
+    const inPond = seg(t, 4.55, 4.75) * (1 - seg(t, 11.9, 12.4));
+    const bobY = 2.5 * Math.sin(t * 3.2) + (t > 4.55 && t < 5.45 ? 4 * Math.sin(t * 14) * (1 - seg(t, 4.55, 5.45)) : 0);
+    set($("bobPond"), { opacity: inPond.toFixed(2), transform: `translate(0 ${bobY.toFixed(1)})` });
+    set($("splash"), { transform: `translate(716 232) scale(${pop(seg(t, 4.55, 4.85)).toFixed(3)})`, opacity: t < 4.55 ? 0 : (1 - seg(t, 5.6, 5.9)).toFixed(2) });
+    const du = seg(t, 4.55, 5.35);
+    drops.forEach(d => set(d.c, { cx: (612 + d.vx * du).toFixed(1), cy: (280 + d.vy * du + 150 * du * du).toFixed(1), opacity: t > 4.55 && t < 5.35 ? (1 - du).toFixed(2) : 0 }));
+    [["rip1", 4.55], ["rip2", 4.85]].forEach(([id, s]) => { const u = seg(t, s, s + 1.3); set($(id), { rx: (20 + 110 * u).toFixed(1), ry: (5 + 22 * u).toFixed(1), opacity: t > s ? (.8 * (1 - u)).toFixed(2) : 0 }); });
+    const scatter = eOut(seg(t, 4.6, 5.15)) * (1 - eIO(seg(t, 8, 11.5)));
+    set($("duck1"), { transform: `translate(${(535 + 5 * Math.sin(t * .9) - 38 * scatter).toFixed(1)} ${(288 + 1.2 * Math.sin(t * 2)).toFixed(1)})` });
+    set($("duck2"), { transform: `translate(${(690 + 5 * Math.sin(t * .9 + 2) + 34 * scatter).toFixed(1)} ${(290 + 1.2 * Math.sin(t * 2 + 1)).toFixed(1)}) scale(-1 1)` });
+    // 3. Bobby's turn: the line towards Mittens slows down and stops at a question mark
+    const a3 = arcs[2], f3 = eOut(seg(t, 6.2, 7.8));
+    drawArc(a3, t < 12.2 ? f3 : 0, fadeAll);
+    const tipOn = t > 3.3 && t < 4.5 ? [a2, f2] : t > 6.2 && t < 7.9 ? [a3, f3] : null;
+    if (tipOn) { const p = at(tipOn[0], tipOn[1]); set($("tip"), { cx: p.x.toFixed(1), cy: p.y.toFixed(1), opacity: 1 }); } else $("tip").setAttribute("opacity", 0);
+    set($("q"), { transform: `translate(776 160) rotate(${(4 * Math.sin(t * 3)).toFixed(1)}) scale(${pop(seg(t, 7.8, 8.15)).toFixed(3)})`, opacity: t < 7.8 ? 0 : fadeAll.toFixed(2) });
+    // Mittens: the tail swishes faster once the question is asked
+    const sw = t > 7.8 && t < 11.6 ? 14 * Math.sin(t * 5) : 9 * Math.sin(t * 2.2);
+    $("tail").setAttribute("transform", `rotate(${sw.toFixed(1)} 856 194)`);
+    $("eye").setAttribute("r", t % 4 > 3.85 ? .3 : 1.8);
+    caption(t < 3.1 ? 0 : t < 6.1 ? 1 : t < 9.5 ? 2 : 3);
+  };
+
+  // the sky: Reddit communities as drifting dots; links flash between neighbours, about 1 in 10 hostile (red)
+  const sky = $("sky"), ctx = sky.getContext("2d");
+  let W = 0, H = 0, nodes = [], links = [], lastSpawn = 0;
+  const resize = () => { const r = hero.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
+    sky.width = W * dpr; sky.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.max(24, Math.min(64, W / 22)));
+    nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H * .6, vx: (Math.random() - .5) * 12, vy: (Math.random() - .5) * 6, hit: -9 })); links = []; };
+  const spawn = now => { const a = nodes[Math.floor(Math.random() * nodes.length)];
+    const near = nodes.filter(b => b !== a && Math.hypot(b.x - a.x, b.y - a.y) < 170); if (!near.length) return;
+    links.push({ a, b: near[Math.floor(Math.random() * near.length)], born: now, hostile: Math.random() < .096 }); };
+  const drawSky = (now, dt) => {
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => { n.x += n.vx * dt; n.y += n.vy * dt; if (n.x < -10) n.x = W + 10; if (n.x > W + 10) n.x = -10; if (n.y < -10) n.y = H * .6; if (n.y > H * .6) n.y = -10; });
+    links = links.filter(l => now - l.born < 1600);
+    links.forEach(l => { const age = (now - l.born) / 1600, k = Math.min(1, (now - l.born) / 500);
+      const x2 = l.a.x + (l.b.x - l.a.x) * k, y2 = l.a.y + (l.b.y - l.a.y) * k;
+      ctx.strokeStyle = l.hostile ? `rgba(255,138,122,${.95 * (1 - age)})` : `rgba(207,232,232,${.3 * (1 - age)})`;
+      ctx.lineWidth = l.hostile ? 2.2 : 1; ctx.beginPath(); ctx.moveTo(l.a.x, l.a.y); ctx.lineTo(x2, y2); ctx.stroke();
+      if (l.hostile && k >= 1 && l.b.hit < l.born) l.b.hit = now; });
+    nodes.forEach(n => { const h = (now - n.hit) / 900; ctx.fillStyle = h >= 0 && h < 1 ? `rgba(255,138,122,${1 - h * .6})` : "rgba(207,232,232,.5)";
+      ctx.beginPath(); ctx.arc(n.x, n.y, h >= 0 && h < 1 ? 3.2 : 2, 0, 7); ctx.fill();
+      if (h >= 0 && h < 1) { ctx.strokeStyle = `rgba(255,138,122,${.6 * (1 - h)})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.x, n.y, 3 + 14 * h, 0, 7); ctx.stroke(); } });
+  };
+  const drawSkyStill = () => { ctx.clearRect(0, 0, W, H); const now = 1e6;
+    for (let i = 0; i < 18; i++) spawn(now - Math.random() * 900); links.forEach(l => { if (Math.random() < .15) l.hostile = true; });
+    links.forEach(l => { l.born = now - 520; }); drawSky(now, 0); links = []; };
+
+  // clouds and far hills follow the mouse a little
+  let mx = 0, smx = 0;
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; } });
+  const parallax = (now) => { smx += (mx - smx) * .06;
+    $("cloud1").setAttribute("transform", `translate(${(((now / 1000 * 9) % 1300) - 150 - smx * 30).toFixed(1)} 40)`);
+    $("cloud2").setAttribute("transform", `translate(${(((now / 1000 * 6 + 700) % 1300) - 150 - smx * 30).toFixed(1)} 78)`);
+    $("hills").setAttribute("transform", `translate(${(-smx * 14).toFixed(1)} 0)`); };
+
+  let running = false, paused = false, visible = true, raf = 0, t0 = 0, last = 0, tNow = .45;
+  const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now;
+    tNow = ((now - t0) / 1000) % L; frame(tNow); drawSky(now, dt); if (now - lastSpawn > 110) { spawn(now); lastSpawn = now; } parallax(now);
+    raf = requestAnimationFrame(loop); };
+  const start = () => { if (running || paused || !visible || calm.matches) return; running = true; last = performance.now(); t0 = last - tNow * 1000; raf = requestAnimationFrame(loop); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  const still = () => { stop(); frame(8.6); capIdx = -1; caption(2); drawSkyStill(); };
+
+  resize();
+  addEventListener("resize", () => { resize(); if (!running) drawSkyStill(); });
+  const btn = $("heroPause");
+  btn.addEventListener("click", () => { paused = !paused; btn.setAttribute("aria-pressed", String(paused)); btn.textContent = paused ? "Play animation" : "Pause animation"; paused ? stop() : start(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; visible ? start() : stop(); });
+  const setMode = () => { if (calm.matches) { btn.hidden = true; still(); } else { btn.hidden = false; tNow = .45; frame(tNow); capIdx = -1; caption(0); start(); } };
+  try { calm.addEventListener("change", setMode); } catch (e) {}
+  setMode();
+}
+</script>
 <p class="note">Final draft of the site. Charts tagged <b>Real numbers</b> use results from <code>results.ipynb</code>; charts tagged <b>Demo data</b> use invented numbers to show the format, until the analysts send the real tables.</p>
 
 <style>
