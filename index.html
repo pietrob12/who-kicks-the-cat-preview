@@ -12,15 +12,15 @@
    PICTURE: the playground scene (tree, pinecone, pond, wall, cat) with the chain of kicks drawn as a red dashed path.
    COLOUR and TYPE: pond teal field, white pages, hostile red as the only accent; Fredoka titles, Atkinson Hyperlegible text.
    LAYOUT: centred title over a full-width scene, then one reading column with wider figure cards. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1719);--ink:light-dark(#14262b,#e6eef0);--muted:light-dark(#4f6469,#9fb3b8);--pond:light-dark(#0f5560,#0b3940);--tale:light-dark(#e8f3f2,#132b2f);--line:light-dark(#d6e1e3,#293c40);--card:light-dark(#fff,#122023);--red:light-dark(#c0392b,#e46a5c);--blue:light-dark(#2e6f9e,#6aa6d4);--grey:light-dark(#8c8c8c,#93a0a3)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1719);--ink:light-dark(#14262b,#e6eef0);--muted:light-dark(#4f6469,#9fb3b8);--pond:light-dark(#0f5560,#0b3940);--tale:light-dark(#e8f3f2,#132b2f);--line:light-dark(#d6e1e3,#293c40);--card:light-dark(#fff,#122023);--red:light-dark(#c0392b,#e46a5c);--blue:light-dark(#2e6f9e,#6aa6d4);--grey:light-dark(#8c8c8c,#93a0a3);--teal:light-dark(#0f5560,#7cc7cf);--alt:light-dark(#eaf4f2,#0f2427);--yellow:#e8b04b;--orange:light-dark(#c2711a,#e8a94f);--sky:light-dark(#3f86bd,#7db6e0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}h3{font-size:20px;line-height:1.25}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px;color:var(--teal);display:flex;align-items:center;gap:.45em}h2 .num{flex:none;display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;background:var(--yellow);color:#14262b;font-size:.72em}h3{font-size:20px;line-height:1.25}
 p{margin:0 0 16px}a{color:var(--blue)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}html{scroll-padding-top:72px}
 .wrap{max-width:740px;margin:0 auto}.wide{max-width:980px;margin:0 auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.alt{background:var(--alt)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -66,8 +66,8 @@ p{margin:0 0 16px}a{color:var(--blue)}pre,.scroll{overflow-x:auto}code{overflow-
 <p class="note">Final draft of the site. Charts tagged <b>Real numbers</b> use results from <code>results.ipynb</code>; charts tagged <b>Demo data</b> use invented numbers to show the format, until the analysts send the real tables.</p>
 
 <style>
-.toc{display:flex;gap:6px 18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);font-size:15px;white-space:nowrap}
-.toc a{flex:none;color:var(--muted);text-decoration:none;padding:6px 0}.toc a:hover{color:var(--ink)}
+.toc{display:flex;gap:6px 18px;padding:12px max(5vw,16px);background:var(--pond);font-size:15px;white-space:nowrap;box-shadow:0 2px 0 #3c8452}
+.toc a{flex:none;color:#cfe8e8;text-decoration:none;padding:6px 0}.toc a:hover{color:#fff}
 @media(min-width:900px){.toc{position:sticky;top:0;z-index:5;justify-content:center;flex-wrap:wrap}}
 </style>
 <nav class="toc scroll" aria-label="Sections">
@@ -113,17 +113,17 @@ p{margin:0 0 16px}a{color:var(--blue)}pre,.scroll{overflow-x:auto}code{overflow-
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin:30px auto}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--tale);color:var(--muted)}
-.tag.real{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
-.tag.demo{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.tag.real{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.tag.demo{background:color-mix(in srgb,var(--yellow) 30%,transparent);color:var(--orange)}
 .look{color:var(--muted);font-size:15px;margin:6px 0 4px}
 .plot{height:380px;width:100%}.plot.tall{height:470px}
 .img{background:#fff;border-radius:10px;padding:6px;margin-top:8px}.img img{display:block;width:100%;height:auto}
 figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--blue);min-height:28px}
 pre{background:var(--tale);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-size:13px;line-height:1.5}
-.todo{border:1.5px dashed var(--red);border-radius:12px;padding:12px 16px;color:var(--ink);font-size:16px;margin:18px 0}
-.todo b{color:var(--red)}
-.beat{font-family:Fredoka,sans-serif;font-size:19px;color:var(--pond);margin-bottom:18px}
+.todo{border:1.5px dashed var(--orange);background:var(--card);border-radius:12px;padding:12px 16px;color:var(--ink);font-size:16px;margin:18px 0}
+.todo b{color:var(--orange)}
+.beat{font-family:Fredoka,sans-serif;font-size:19px;color:var(--teal);margin-bottom:18px}.beat::before{content:"";display:inline-block;width:12px;height:16px;margin-right:9px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cellipse cx='6' cy='8' rx='5' ry='7' fill='%239a6431'/%3E%3Cpath d='M2 6h8M2 9h8M3 12h6' stroke='%236b4320' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat}.card.narrow{max-width:740px}.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.segb{font:inherit;font-size:14px;min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.segb[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}.segb:focus-visible{outline:3px solid var(--sky);outline-offset:2px}.play::before{content:"";display:inline-block;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:8px}
 :root[data-theme=dark] .beat{color:#8fd0d6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .beat{color:#8fd0d6}}
 @media(max-width:600px){.plot{height:320px}.plot.tall{height:420px}}
@@ -131,7 +131,7 @@ pre{background:var(--tale);border-radius:10px;padding:12px 14px;margin:8px 0 0;f
 
 <section id="punch" class="band">
   <div class="wrap">
-    <h2>1 · One link in ten is a punch</h2>
+    <h2><span class="num">1</span>One link in ten is a punch</h2>
     <p class="beat">Reddit is a playground with 55,000 Jeremys, Patricks and Bobbies.</p>
     <p>Our data is the Reddit Hyperlink Network, built by researchers at Stanford (Kumar et al., 2018). Every time a post in one subreddit links to another subreddit, the network records who linked to whom, when, and the words around the link. Between January 2014 and April 2017, subreddits linked to each other 858,454 times.</p>
     <p>A classifier trained by the same researchers labels each link as hostile or not, and gets it right about 80% of the time. We checked that the label means what it says: hostile posts contain four to ten times more negative, angry and swear words than the others. Two in three contain at least one anger word, against one in five of the rest.</p>
@@ -140,8 +140,8 @@ pre{background:var(--tale);border-radius:10px;padding:12px 14px;margin:8px 0 0;f
   <figure class="card wide">
     <div class="tags"><span class="tag demo">Demo data</span><span class="tag">Interactive</span></div>
     <h3>Reddit doubled; its hostility did not</h3>
-    <p class="look">Bars: links per month. Red line: share of those links that are hostile. Hover for any month.</p>
-    <div class="plot" id="c1"></div>
+    <p class="look">Bars: links per month. Red line: share of those links that are hostile. Drag the handles under the chart to zoom on a period.</p>
+    <div class="plot tall" id="c1"></div>
     <figcaption>Monthly totals are invented around the real growth (about 500 to 1,000 links a day) and the real weekly range of the hostile share (7.8% to 11.6%).</figcaption>
     <details><summary>Python code (chart kit)</summary><pre><code>fig = cat.dual_axis(monthly, "month", "links", "hostile_share",
                     "Links per month", "Hostile share")
@@ -151,9 +151,9 @@ charts.save(fig, "activity")</code></pre></details>
   <div class="wrap"><p>So hostility on Reddit is not a storm that comes and goes. It is a steady background noise that grows at the same pace as the site. The question is who makes it.</p></div>
 </section>
 
-<section id="patricks" class="band">
+<section id="patricks" class="band alt">
   <div class="wrap">
-    <h2>2 · Meet the Patricks</h2>
+    <h2><span class="num">2</span>Meet the Patricks</h2>
     <p class="beat">Some kids drop pinecones every day.</p>
     <p>Most communities barely take part. Half of the 55,863 subreddits in the data sent two links or fewer in three years. The action happens in a small, busy core: the top 2% of communities send 60% of all links, and they are more hostile than average too (12.5% of their links, against 9.6% overall).</p>
     <p>Inside that core, a few communities stand out. To find them, we built the network of hostile links and scored every community with HITS, an algorithm that rewards communities that attack many others which are themselves often attacked. The top 20, our Patricks, send a third of all hostile links on Reddit (33.5%) while writing only 13.6% of all links.</p>
@@ -161,7 +161,8 @@ charts.save(fig, "activity")</code></pre></details>
   <figure class="card wide">
     <div class="tags"><span class="tag real">Real numbers · results.ipynb</span><span class="tag">Interactive</span></div>
     <h3>Twenty hubs send a third of Reddit's hostile links</h3>
-    <p class="look">The 15 hubs that attacked the most different communities. Hover for the share of each hub's links that are hostile.</p>
+    <p class="look">The 15 hubs that attacked the most different communities. The darker the bar, the more hostile the hub's links. Sort them either way:</p>
+    <div class="seg" role="group" aria-label="Sort the hubs"><button type="button" class="segb" data-sort="reach" aria-pressed="true">Communities attacked</button><button type="button" class="segb" data-sort="share" aria-pressed="false">Share of hostile links</button></div>
     <div class="plot tall" id="c2"></div>
     <details><summary>Python code (chart kit)</summary><pre><code>hubs = hub_table.reset_index(names="name")
 fig = cat.sorted_hbar(hubs, label="name", value="communities_attacked", top=15)
@@ -188,7 +189,7 @@ ol.rules{padding-left:22px;margin:0 0 16px}ol.rules li{margin-bottom:8px}
 </style>
 <section id="method" class="band">
   <div class="wrap">
-    <h2>3 · Catching a cat in the act</h2>
+    <h2><span class="num">3</span>Catching a cat in the act</h2>
     <p class="beat">Nobody had bothered Jeremy all week. That is what made the pinecone a clean kick.</p>
     <p>To find out whether a kicked community kicks others, we need clean kicks. A community that is attacked every day, or stuck in a running feud, tells us nothing: we could never say which attack it is reacting to. So we went looking for isolated attacks. An attack from community A on community B counts as isolated when two things are true:</p>
     <ol class="rules">
@@ -240,12 +241,12 @@ fig = cat.funnel(steps, step="step", n="n")</code></pre></details>
 </section>
 
 <style>
-.reveal{background:var(--tale);border-radius:14px;padding:16px 18px;margin:20px 0}
+.reveal{background:color-mix(in srgb,var(--yellow) 24%,var(--card));border-radius:14px;padding:16px 18px;margin:20px 0}
 .reveal b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
 </style>
-<section id="reveal" class="band">
+<section id="reveal" class="band alt">
   <div class="wrap">
-    <h2>4 · Does the kicked cat kick other cats?</h2>
+    <h2><span class="num">4</span>Does the kicked cat kick other cats?</h2>
     <p class="beat">So, did Jeremy push Bobby?</p>
     <p>Look at our gardeners first. In the week after the attack, their links to other communities turned sharply hostile: from about one in ten to more than one in four. Case closed?</p>
   </div>
@@ -253,6 +254,7 @@ fig = cat.funnel(steps, step="step", n="n")</code></pre></details>
     <div class="tags"><span class="tag demo">Demo data</span><span class="tag">Interactive</span></div>
     <h3>One victim lashes out after the attack</h3>
     <p class="look">Daily share of r/PineconeGardeners' links to other communities that are hostile, a week before to a month after the attack.</p>
+    <div class="seg"><button type="button" class="segb play" id="replay">Replay the month</button></div>
     <div class="plot" id="c4a"></div>
     <details><summary>Python code (chart kit)</summary><pre><code>one = spillover.event_curves(e_links, events.loc[[i]])        # the chosen attack
 fig = cat.line_with_band(one_share, x="rel_day", y="share", low="lo", high="hi",
@@ -261,12 +263,13 @@ fig = cat.line_with_band(one_share, x="rel_day", y="share", low="lo", high="hi",
   <div class="wrap">
     <p>Not so fast. We picked this community precisely because it jumped. Among 20,506 attacks, some victims will jump by pure chance, the same way some coins land heads five times in a row. The question is what the typical victim does. So here are all of them.</p>
   </div>
-  <figure class="card wide">
+  <figure class="card narrow">
     <div class="tags"><span class="tag demo">Demo data</span><span class="tag">Interactive</span></div>
-    <h3>The typical victim's line never leaves the fake-calendar band</h3>
-    <p class="look">Red: the victims of all 20,506 attacks. Grey: the fake calendar, where nothing can happen after an attack. Bands are 95% intervals.</p>
+    <h3>The typical victim's line never leaves the comparison band</h3>
+    <p class="look">Red: the victims of all 20,506 attacks. Teal: what they are compared with. Bands are 95% intervals. Compare with:</p>
+    <div class="seg" role="group" aria-label="Compare the victims with"><button type="button" class="segb" data-cmp="null" aria-pressed="true">The fake calendar</button><button type="button" class="segb" data-cmp="twin" aria-pressed="false">Their twins</button></div>
     <div class="plot" id="c4b"></div>
-    <figcaption>Curves are invented inside the real ranges: 12.2% to 14.1% for the victims, 12.1% to 13.8% for the fake calendar.</figcaption>
+    <figcaption>Curves are invented inside the real ranges: 12.2% to 14.1% for the victims, 12.1% to 13.8% for the fake calendar; the twin curve is invented too.</figcaption>
     <details><summary>Python code (chart kit)</summary><pre><code>real = spillover.share_curve(curves).assign(group="Attacked")
 null = spillover.share_curve(null_curves).assign(group="Fake calendar")
 es = pd.concat([real, null]).reset_index(names="rel_day")
@@ -288,7 +291,7 @@ table.check{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
 </style>
 <section id="wait" class="band">
   <div class="wrap">
-    <h2>5 · But wait… are we fooling ourselves?</h2>
+    <h2><span class="num">5</span>But wait… are we fooling ourselves?</h2>
     <p class="beat">Maybe the whole playground was grumpy that day?</p>
     <p>A result that says "nothing happens" deserves suspicion, because there are many ways to miss something. We listed every one we could think of and tested each.</p>
     <p><b>But wait, maybe all of Reddit calmed down that week, hiding the victims' anger.</b> That is what the twins are for. If the whole site changed, the twins changed too, and comparing victim with twin cancels it out. The victims' hostile share changed by −0.13 points, their twins' by +0.13 points. The difference, −0.25 points (95% CI −0.84 to +0.38), is again indistinguishable from zero.</p>
@@ -297,7 +300,7 @@ table.check{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
   <figure class="card wide">
     <div class="tags"><span class="tag real">Real numbers · results.ipynb</span><span class="tag">Interactive</span></div>
     <h3>Victims change no more than their twins, unless the twins are badly chosen</h3>
-    <p class="look">Change in hostile share, week after minus week before, in percentage points, with 95% intervals. The two blue rows are the trap.</p>
+    <p class="look">Change in hostile share, week after minus week before, in percentage points, with 95% intervals. The two orange rows are the trap.</p>
     <div class="plot" id="c5"></div>
     <details><summary>Python code (chart kit)</summary><pre><code>fig = cat.robustness_forest(did, setting="label", estimate="est", low="lo", high="hi",
                             main="Victims minus twins")</code></pre></details>
@@ -321,7 +324,7 @@ fig.add_vline(x=real_diff * 100, line_color=cat.HOSTILE, annotation_text="Real a
       <tbody>
         <tr><td>the victim was already heating up?</td><td>The week before the attack, day by day</td><td>Flat, no trend</td></tr>
         <tr><td>a global event moved everyone?</td><td>Twins live through the same days</td><td>No difference</td></tr>
-        <tr><td>attacker and victim share an enemy?</td><td>Drop links to targets the attacker also hit that week</td><td>−0.25 points, unchanged</td></tr>
+        <tr><td>attacker and victim share an enemy?</td><td>Drop links to targets the attacker also hit that week</td><td>No significant change</td></tr>
         <tr><td>it is all about the feuding hubs?</td><td>Rerun without the 20 hubs</td><td>+0.32 points, interval includes zero</td></tr>
         <tr><td>it is just chance?</td><td>99 fake calendars</td><td>p = 0.44</td></tr>
       </tbody>
@@ -329,9 +332,9 @@ fig.add_vline(x=real_diff * 100, line_color=cat.HOSTILE, annotation_text="Real a
   </div>
 </section>
 
-<section id="sure" class="band">
+<section id="sure" class="band alt">
   <div class="wrap">
-    <h2>6 · How sure can we be about nothing?</h2>
+    <h2><span class="num">6</span>How sure can we be about nothing?</h2>
     <p>"We found no effect" can mean two very different things: that there is no effect, or that we did not look hard enough. A test with too little data finds nothing too. So the real question is not whether we found an effect, but whether we could have.</p>
     <p>First, we decided what size of effect would matter: 1 percentage point. Before an attack, 12.9% of a victim's links to other communities are hostile. One point more means one extra hostile link for every 100 the community sends, a rise of about 8%. Anything smaller would go unnoticed by anyone moderating the community.</p>
     <p>Then we planted fake spillover in the real data, turning some of the victims' non-hostile links after the attack into hostile ones, and ran the test hundreds of times. It catches an effect of 0.88 points four times out of five.</p>
@@ -347,44 +350,49 @@ plt.plot(power_twin.effect * 100, power_twin.power, color="#c0392b")
 plt.savefig("figures/power.png", dpi=150, bbox_inches="tight")</code></pre></details>
   </figure>
   <div class="wrap">
-    <p>And the data do rule a 1-point effect out. The 90% confidence interval of the victim-minus-twin difference runs from −0.74 to +0.30 points, entirely inside the ±1 point band (equivalence test, p = 0.009). Every other version of the test lands inside the band too.</p>
+    <p>And the data do rule a 1-point effect out. The 90% confidence interval of the victim-minus-twin difference runs from −0.74 to +0.30 points, entirely inside the ±1 point band (equivalence test, p = 0.009). Two robustness checks repeat the test on other samples.</p>
   </div>
   <figure class="card wide">
     <div class="tags"><span class="tag real">Real numbers · results.ipynb</span><span class="tag">Interactive</span></div>
     <h3>Every estimate stays inside the band that would matter</h3>
-    <p class="look">Victim minus twin, in percentage points, for each version of the test. The shaded band is ±1 point.</p>
+    <p class="look">Victim minus twin, in percentage points: the main test and the two robustness checks. The shaded band is ±1 point.</p>
     <div class="plot" id="c6"></div>
     <details><summary>Python code (chart kit)</summary><pre><code>fig = cat.robustness_forest(estimates, setting="setting", estimate="estimate",
                             low="low", high="high", main="Main test")
 fig.add_vrect(x0=-1, x1=1, fillcolor="grey", opacity=0.15, line_width=0)</code></pre></details>
   </figure>
   <div class="wrap">
-    <p>Two versions reach the edge of the band: without the hubs (up to +1.09 points) and on the larger top 5% of communities (down to −1.02). Neither is centred anywhere near it. One caveat even works in our favour: the hostile label is right about 80% of the time, and random labelling errors shrink a real effect towards zero; they cannot create one. Allowing for errors of that size, the data still rule out a true effect of about 1.7 points or more.</p>
+    <p>Both checks stay close to zero: +0.32 points without the hubs and −0.49 on the top 5% of communities. Their intervals reach just past the band (up to +1.09 and down to −1.02), so on those samples an effect of about 1 point is not ruled out. One caveat works in our favour: the hostile label is right about 80% of the time, and random labelling errors shrink a real effect towards zero; they cannot create one. Allowing for errors of that size, the data still rule out a true effect of about 1.7 points or more.</p>
     <p>So this is not a shrug for lack of data. It is a measured "no": an isolated attack changes how hostile a community is towards others by less than one link in a hundred.</p>
   </div>
 </section>
 
 <section id="harder" class="band">
   <div class="wrap">
-    <h2>7 · Maybe it takes a harder kick?</h2>
+    <h2><span class="num">7</span>Maybe it takes a harder kick?</h2>
     <p class="beat">A bigger pinecone? Ten kids throwing at once?</p>
-    <p>Perhaps one rude link is too small to matter: people snap after a bad day, not after a raised eyebrow. The lab studies even predict which kicks should travel furthest: displaced aggression grows when the next target resembles the one who provoked it (Marcus-Newhall et al., 2000). So we looked at the attacks that should hurt most: the harshest in their words, those from communities that are usually polite, those by the big hubs, those on political communities, and pile-ons, where several communities join in within 24 hours. 38% of isolated attacks are followed by more attacks within the week.</p>
+    <p>Perhaps one rude link is too small to matter: people snap after a bad day, not after a raised eyebrow. The lab studies even predict which kicks should travel furthest: displaced aggression grows when the next target resembles the one who provoked it (Marcus-Newhall et al., 2000). So we tried the two kicks that should hurt most.</p>
+    <p><b>A kick from a big hub.</b> Being singled out by r/subredditdrama is not the same as a stray link. Yet after an attack by one of the 20 hubs, victims end up slightly <i>less</i> hostile than after other attacks (−1.1 points, 95% CI −2.3 to +0.04, p = 0.06): if anything, the opposite of spillover.</p>
+    <p><b>Many kicks at once.</b> 38% of isolated attacks are followed by more attacks within the week. If spillover exists, it should grow when several communities pile on within 24 hours.</p>
   </div>
   <figure class="card wide">
     <div class="tags"><span class="tag real">Real numbers · results.ipynb</span><span class="tag">Interactive</span></div>
-    <h3>No kind of kick makes the cat kick</h3>
-    <p class="look">How much each kind of attack changes the result, in percentage points, with 95% intervals. Every interval crosses zero.</p>
+    <h3>More attackers do not make the cat kick</h3>
+    <p class="look">Victim minus twin, in percentage points, by the number of communities that attacked within 24 hours. The shaded band is ±1 point. Hover for how many attacks each row holds.</p>
     <div class="plot" id="c7"></div>
-    <details><summary>Python code (chart kit)</summary><pre><code>fig = cat.coefficient_plot(coefs, term="term", coef="coef", low="low", high="high")</code></pre></details>
+    <details><summary>Python code (chart kit)</summary><pre><code>dose_rows = by_dose.reset_index(names="attackers")
+fig = cat.robustness_forest(dose_rows, setting="attackers", estimate="B minus twin",
+                            low="ci_low", high="ci_high")
+fig.add_vrect(x0=-1, x1=1, fillcolor="grey", opacity=0.15, line_width=0)</code></pre></details>
   </figure>
   <div class="wrap">
-    <p>None of them makes a difference. After correcting for testing several ideas at once, no group comes close to significance (the smallest corrected p-value is 0.36). If anything, attacks by the hubs leave victims slightly less hostile than other attacks do, the opposite of spillover. One honest limit: pile-ons are rare. Nine attacks in ten come from a single community and only 263 involve three or more, so for bursts we cannot rule out a larger effect; we can only say that we see none. Measuring the victim's mood directly, through the anger words in all its links, gives the same answer.</p>
+    <p>It does not: the effect changes by +0.8 points per extra attacker, with an interval from −1.2 to +2.8 (p = 0.43). Harsher words, attackers that are usually polite and political victims gave nothing either, and neither did two other ways of measuring the victim's mood (smallest corrected p-value 0.36). One honest limit: pile-ons are rare. Nine attacks in ten come from a single community and only 263 involve three or more, so for bursts we cannot rule out a larger effect; we can only say that we see none.</p>
   </div>
 </section>
 
-<section id="who" class="band">
+<section id="who" class="band alt">
   <div class="wrap">
-    <h2>8 · So who does kick the cat?</h2>
+    <h2><span class="num">8</span>So who does kick the cat?</h2>
     <p class="beat">Patrick and his friends, mostly at each other.</p>
     <p>If victims do not pass the blow on, where does all of Reddit's hostility come from? Remember the numbers from the start: one link in ten is hostile, and that share never moves. Something keeps it going.</p>
     <p>Part of the answer is the Patricks. Twenty hubs send a third of the hostile links on the whole site, each attacking hundreds of communities. The other part is feuds. When two hubs fight, they fight back: 54% of the hostile ties between hubs run in both directions, against 7% in the network as a whole. r/drama sent 60 hostile links to r/subredditdrama and received 53 in return.</p>
@@ -392,7 +400,7 @@ fig.add_vrect(x0=-1, x1=1, fillcolor="grey", opacity=0.15, line_width=0)</code><
   <figure class="card wide">
     <div class="tags"><span class="tag real">Real numbers · results.ipynb</span><span class="tag">Interactive</span></div>
     <h3>Reddit's feuds: the hubs that attack each other most</h3>
-    <p class="look">The 15 most hostile pairs among the 20 hubs. Red lines are two-way feuds (at least 5 attacks each way). Hover a line's middle for the counts.</p>
+    <p class="look">The 15 most hostile pairs among the 20 hubs. The darker the line, the more hostile links between the two; dotted lines go mostly one way. Hover a hub to highlight its feuds, or the middle of a line for the counts.</p>
     <div class="plot tall" id="c8"></div>
     <details><summary>Python code (chart kit)</summary><pre><code>fig = cat.network(hub_edges, source="source", target="target", weight="weight")</code></pre></details>
   </figure>
@@ -426,7 +434,7 @@ fig.add_vrect(x0=-1, x1=1, fillcolor="grey", opacity=0.15, line_width=0)</code><
 </style>
 <section id="means" class="band">
   <div class="wrap">
-    <h2>9 · What does it mean for your community?</h2>
+    <h2><span class="num">9</span>What does it mean for your community?</h2>
     <p>If you moderate a community and it has just been attacked, the data bring good news: your members are very unlikely to take it out on others. Across more than 20,000 attacks, we could rule out even one extra hostile link per hundred.</p>
     <p>That does not make Reddit peaceful. Hostility does not spread the way a bad mood spreads from boss to cat. It is concentrated: a few communities produce much of it, and the lasting fights are feuds between repeat players who hit each other again and again. If you want less conflict, that is where to look, not at every community that was ever attacked.</p>
     <p>In the lab, displaced aggression is one of the sturdier findings in social psychology (Marcus-Newhall et al., 2000). Online, a bad mood or a hostile thread is enough to push ordinary people into trolling (Cheng et al., 2017). But the jump from people to whole groups has always been shaky. A famous 1940 study tied economic hard times in the American South to racial violence and read it as frustration turned on scapegoats (Hovland &amp; Sears, 1940); when researchers re-ran the analysis on more years and more data, the link did not hold (Green, Glaser &amp; Rich, 1998). Our 20,506 attacks point the same way. People kick cats. Communities, it seems, do not.</p>
@@ -447,9 +455,9 @@ fig.add_vrect(x0=-1, x1=1, fillcolor="grey", opacity=0.15, line_width=0)</code><
   </div>
 </section>
 
-<section id="built" class="band">
+<section id="built" class="band alt">
   <div class="wrap">
-    <h2>10 · How we built this</h2>
+    <h2><span class="num">10</span>How we built this</h2>
     <p><b>Data.</b> The Reddit Hyperlink Network (Kumar et al., 2018) from Stanford's SNAP collection: 858,454 links between subreddits from January 2014 to April 2017, from post bodies and titles, with 86 text features per post. We removed duplicate links and links from a subreddit to itself. Subreddit embeddings from the same researchers tell us which communities share users.</p>
     <p><b>The hostile label</b> comes from the authors' classifier, right about 80% of the time. Errors that do not depend on the attack shrink effects towards zero; they cannot create one.</p>
     <p><b>Which communities.</b> We kept the top 2% of communities by links sent or received (1,287), because the others send too few links for a weekly comparison, and repeated the main test on the top 5%.</p>
@@ -501,11 +509,12 @@ fig.add_vline(x=0.75, line_dash="dash", annotation_text="our cut-off")</code></p
   </div>
 </section>
 
-<style>.foot{background:var(--pond);color:#cfe8e8;text-align:center;font-size:14px;padding:22px 16px}</style>
+<style>.foot{background:var(--pond);color:#cfe8e8;text-align:center;font-size:14px;padding:22px 16px}.hill{display:block;width:100%;height:30px;margin-bottom:-1px}</style>
+<svg class="hill" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V16Q120 2 260 12T520 9T780 14T1000 7V30Z" fill="#3c8452"/></svg>
 <footer class="foot">Who Kicks the Cat? · Team ADAptive · Applied Data Analysis (CS-401), EPFL</footer>
 
 <div id="probe" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-  <i style="color:var(--ink)"></i><i style="color:var(--muted)"></i><i style="color:var(--line)"></i><i style="color:var(--red)"></i><i style="color:var(--blue)"></i><i style="color:var(--grey)"></i><i style="color:var(--card)"></i>
+  <i style="color:var(--ink)"></i><i style="color:var(--muted)"></i><i style="color:var(--line)"></i><i style="color:var(--red)"></i><i style="color:var(--blue)"></i><i style="color:var(--grey)"></i><i style="color:var(--card)"></i><i style="color:var(--teal)"></i><i style="color:var(--orange)"></i><i style="color:var(--sky)"></i>
 </div>
 
 <script>
@@ -538,7 +547,6 @@ fig.add_vline(x=0.75, line_dash="dash", annotation_text="our cut-off")</code></p
     const randn = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-    const pp = v => (v > 0 ? "+" : "") + v.toFixed(2);
 
     // demo data, generated once
     const months = range(0, 39).map(i => { const y = 2014 + Math.floor(i / 12), m = i % 12 + 1; return `${y}-${String(m).padStart(2, "0")}-01`; });
@@ -554,100 +562,117 @@ fig.add_vline(x=0.75, line_dash="dash", annotation_text="our cut-off")</code></p
     const subs = [["askreddit", .10], ["worldnews", .14], ["pics", .09], ["news", .15], ["funny", .08], ["videos", .11], ["todayilearned", .09], ["gaming", .12]];
     const weeks = range(0, 172).map(w => new Date(Date.UTC(2014, 0, 6 + 7 * w)).toISOString().slice(0, 10));
     const weekly = Object.fromEntries(subs.map(([s, b], k) => [s, weeks.map((_, w) => clamp(b + 0.02 * Math.sin(w / 9 + k) + 0.025 * randn(), 0, 0.45))]));
+    const twinShare = days.map(() => clamp(0.130 + 0.0042 * randn(), 0.121, 0.139));
 
-    // real numbers from results.ipynb
+    // real numbers from results.ipynb (percentage points where it says so)
     const hubs = [["subredditdrama", 1759, .325], ["bestof", 1091, .164], ["drama", 839, .397], ["botsrights", 385, .318], ["circlebroke2", 361, .269], ["shitpost", 337, .196], ["shitredditsays", 293, .132], ["shitliberalssay", 278, .204], ["shitamericanssay", 273, .133], ["the_donald", 255, .190], ["evenwithcontext", 244, .324], ["shitstatistssay", 241, .218], ["conspiracy", 240, .167], ["worstof", 230, .357], ["copypasta", 216, .204]];
     const funnel = [["All links", 858454], ["Hostile links", 82208], ["Hostile links received by possible victims", 61742], ["Attacks after a quiet week", 20639], ["Isolated attacks", 20506], ["Attacks with a twin", 19858]];
-    const did = [["Victims", -0.13, -0.55, 0.31, "g"], ["Twins", 0.13, -0.30, 0.59, "g"], ["Victims minus twins", -0.25, -0.84, 0.38, "r"], ["Twins matched on the month before", 0.89, 0.37, 1.39, "b"], ["Victims minus those twins", -0.99, -1.65, -0.31, "b"]];
-    const forest = [["Main test", -0.25, -0.84, 0.38, "r"], ["Without the 20 hubs", 0.32, -0.46, 1.09, "g"], ["Top 5% of communities", -0.49, -1.02, 0.08, "g"], ["Without shared enemies", -0.25, -0.90, 0.42, "g"], ["Single attacker only", -0.26, -0.89, 0.42, "g"]];
-    const coefs = [["Attacker is a hub", -1.12, -2.32, 0.04, "g"], ["Harshest half of attacks", -0.44, -1.57, 0.70, "g"], ["Most surprising half", 0.78, -0.34, 1.92, "g"], ["Victim is political", 0.49, -1.34, 2.88, "g"], ["Each extra attacker (pile-on)", 0.78, -1.20, 2.77, "g"]];
+    const did = [["Victims", -0.13, -0.55, 0.31, "t"], ["Twins", 0.13, -0.30, 0.59, "t"], ["Victims minus twins", -0.25, -0.84, 0.38, "r"], ["Twins matched on the month before", 0.89, 0.37, 1.39, "o"], ["Victims minus those twins", -0.99, -1.65, -0.31, "o"]];
+    const forest = [["Main test", -0.25, -0.84, 0.38, "r"], ["Without the 20 hubs", 0.32, -0.46, 1.09, "t"], ["Top 5% of communities", -0.49, -1.02, 0.08, "t"]];
+    const dose = [["1 attacker", -0.26, -0.89, 0.42, "t", "17,871 attacks on 1,020 victims"], ["2 attackers", -0.82, -2.53, 1.25, "t", "1,724 attacks on 535 victims"], ["3 or more attackers", 1.30, -2.45, 5.30, "t", "263 attacks on 177 victims"]];
     const feuds = [["drama", "subredditdrama", 60, 53], ["subredditdrama", "conspiracy", 57, 5], ["subredditdrama", "bestof", 39, 16], ["subredditcancer", "subredditdrama", 20, 19], ["subredditdrama", "shitamericanssay", 24, 8], ["botsrights", "subredditdrama", 31, 0], ["drama", "subredditcancer", 22, 8], ["drama", "the_donald", 26, 1], ["circlebroke2", "the_donald", 26, 0], ["botsrights", "drama", 21, 0], ["drama", "conspiracy", 19, 1], ["circlejerkcopypasta", "subredditdrama", 18, 1], ["subredditdrama", "circlebroke", 13, 5], ["subredditdrama", "shitredditsays", 10, 7], ["subredditdrama", "the_donald", 14, 2]];
     const deg = a => [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)];
     const pos = { subredditdrama: [0.12, 0], drama: [-0.42, 0.02], shitamericanssay: deg(25), bestof: deg(70), subredditcancer: deg(112), conspiracy: deg(152), botsrights: deg(195), the_donald: deg(232), circlebroke2: deg(262), circlejerkcopypasta: deg(292), circlebroke: deg(322), shitredditsays: deg(352) };
+    const names = Object.keys(pos);
 
-    const probe = [...document.querySelectorAll("#probe i")].map(i => getComputedStyle(i).color);
+    // colours come from the page's own tokens, so charts follow the light and dark themes
     let T = {};
-    const readTheme = () => { const c = [...document.querySelectorAll("#probe i")].map(i => getComputedStyle(i).color); T = { ink: c[0], muted: c[1], line: c[2], red: c[3], blue: c[4], grey: c[5], card: c[6] }; };
+    const readTheme = () => { const c = [...document.querySelectorAll("#probe i")].map(i => getComputedStyle(i).color);
+      T = { ink: c[0], muted: c[1], line: c[2], red: c[3], blue: c[4], grey: c[5], card: c[6], teal: c[7], orange: c[8], sky: c[9] }; };
     const fade = (rgb, a) => rgb.replace("rgb(", "rgba(").replace(")", `,${a})`);
+    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const shade = s => { const a = hex("#f4c6bf"), b = hex("#8e1b12"); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * s)).join(",")})`; };
     const merge = (a, b) => { const o = { ...a }; for (const k in b) o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object" ? merge(a[k], b[k]) : b[k]; return o; };
     const axis = () => ({ gridcolor: fade(T.muted, .18), zerolinecolor: fade(T.muted, .35), linecolor: fade(T.muted, .35), tickfont: { color: T.muted }, automargin: true });
     const base = () => ({ paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", font: { family: "Atkinson Hyperlegible, sans-serif", size: 13, color: T.ink },
       margin: { l: 10, r: 14, t: 10, b: 10 }, xaxis: axis(), yaxis: axis(), showlegend: false, hovermode: "closest",
       legend: { orientation: "h", x: 0, y: 1.1, bgcolor: "rgba(0,0,0,0)" }, hoverlabel: { font: { family: "Atkinson Hyperlegible, sans-serif" } } });
     const cfg = { displayModeBar: false, responsive: true };
-    const colourOf = k => k === "r" ? T.red : k === "b" ? T.blue : T.grey;
+    const colourOf = k => k === "r" ? T.red : k === "o" ? T.orange : T.teal;
     const dotCI = (rows, band, xr) => ({
       data: [{ type: "scatter", mode: "markers", x: rows.map(r => r[1]), y: rows.map(r => r[0]),
         error_x: { type: "data", symmetric: false, array: rows.map(r => r[3] - r[1]), arrayminus: rows.map(r => r[1] - r[2]), color: fade(T.muted, .8), thickness: 2, width: 5 },
-        marker: { size: 13, color: rows.map(r => colourOf(r[4])) }, customdata: rows.map(r => [r[2], r[3]]),
-        hovertemplate: "%{y}: %{x:+.2f} points<br>95% interval %{customdata[0]:+.2f} to %{customdata[1]:+.2f}<extra></extra>" }],
+        marker: { size: 14, color: rows.map(r => colourOf(r[4])), line: { color: T.card, width: 1.5 } }, customdata: rows.map(r => [r[2], r[3]]), text: rows.map(r => r[5] ? "<br>" + r[5] : ""),
+        hovertemplate: "%{y}: %{x:+.2f} points<br>95% interval %{customdata[0]:+.2f} to %{customdata[1]:+.2f}%{text}<extra></extra>" }],
       layout: { yaxis: { autorange: "reversed", gridcolor: "rgba(0,0,0,0)" }, xaxis: { title: { text: "Points" }, zeroline: false, range: xr, tickformat: "+.1f" },
-        shapes: (band ? [{ type: "rect", xref: "x", yref: "paper", x0: -1, x1: 1, y0: 0, y1: 1, fillcolor: fade(T.muted, .13), line: { width: 0 }, layer: "below" }] : [])
+        shapes: (band ? [{ type: "rect", xref: "x", yref: "paper", x0: -1, x1: 1, y0: 0, y1: 1, fillcolor: fade(T.teal, .13), line: { width: 0 }, layer: "below" }] : [])
           .concat([{ type: "line", xref: "x", yref: "paper", x0: 0, x1: 0, y0: 0, y1: 1, line: { color: fade(T.ink, .6), width: 1.2 } }]) } });
+    const dayLine = { type: "line", x0: 0, x1: 0, yref: "paper", y0: 0, y1: 1, line: { color: "rgba(120,130,135,.8)", dash: "dot" } };
+
+    // reader choices
+    let hubSort = "reach", cmp = "null", caseN = days.length;
 
     const charts = {
       c1: () => ({ data: [
-          { type: "bar", x: months, y: monthLinks, name: "Links per month", marker: { color: fade(T.blue, .45) }, hovertemplate: "%{y:,} links<extra></extra>" },
+          { type: "bar", x: months, y: monthLinks, name: "Links per month", marker: { color: fade(T.sky, .5) }, hovertemplate: "%{y:,} links<extra></extra>" },
           { type: "scatter", mode: "lines", x: months, y: monthShare, yaxis: "y2", name: "Hostile share", line: { color: T.red, width: 3 }, hovertemplate: "%{y:.1%} hostile<extra></extra>" }],
-        layout: { showlegend: true, hovermode: "x unified", yaxis: { title: { text: "Links per month" } }, xaxis: { tickformat: "%Y", dtick: "M12" },
+        layout: { showlegend: true, hovermode: "x unified", yaxis: { title: { text: "Links per month" } },
+          xaxis: { tickformat: "%Y", dtick: "M12", rangeslider: { visible: true, thickness: 0.09, bgcolor: fade(T.teal, .06), bordercolor: fade(T.muted, .3), borderwidth: 1 } },
           yaxis2: { overlaying: "y", side: "right", range: [0, 0.2], tickformat: ".0%", showgrid: false, tickfont: { color: T.red }, automargin: true },
           annotations: [{ x: "2016-11-01", y: monthShare[34], yref: "y2", text: "US election", showarrow: true, arrowcolor: T.muted, ax: -10, ay: -42, font: { color: T.ink } }] } }),
-      c2: () => ({ data: [{ type: "bar", orientation: "h", x: hubs.map(h => h[1]), y: hubs.map(h => "r/" + h[0]), customdata: hubs.map(h => h[2]), marker: { color: T.red },
-          hovertemplate: "%{y} attacked %{x:,} communities<br>%{customdata:.0%} of its links are hostile<extra></extra>" }],
-        layout: { yaxis: { autorange: "reversed", gridcolor: "rgba(0,0,0,0)" }, xaxis: { title: { text: "Different communities attacked" } } } }),
+      c2: () => { const reach = hubSort === "reach"; const rows = [...hubs].sort((a, b) => reach ? b[1] - a[1] : b[2] - a[2]);
+        return { data: [{ type: "bar", orientation: "h", x: rows.map(h => reach ? h[1] : h[2]), y: rows.map(h => "r/" + h[0]), customdata: rows.map(h => [h[1], h[2]]),
+            marker: { color: rows.map(h => fade(T.red, 0.35 + h[2] * 1.6)) },
+            hovertemplate: "%{y} attacked %{customdata[0]:,} communities<br>%{customdata[1]:.0%} of its links are hostile<extra></extra>" }],
+          layout: { yaxis: { autorange: "reversed", gridcolor: "rgba(0,0,0,0)" },
+            xaxis: reach ? { title: { text: "Different communities attacked" } } : { title: { text: "Share of its links that are hostile" }, tickformat: ".0%" } } }; },
       c3: () => ({ data: [{ type: "funnel", y: funnel.map(f => f[0]), x: funnel.map(f => f[1]), texttemplate: "%{value:,}<br>%{percentInitial:.1%}", textfont: { color: T.ink },
-          marker: { color: funnel.map((_, i) => i === funnel.length - 1 ? T.red : fade(T.grey, 0.55 + i * 0.08)) }, connector: { line: { color: fade(T.muted, .3) } },
+          marker: { color: funnel.map((_, i) => i === funnel.length - 1 ? fade(T.red, .6) : fade(T.teal, 0.16 + i * 0.07)) }, connector: { line: { color: fade(T.muted, .3) } },
           hovertemplate: "%{y}: %{x:,}<br>%{percentInitial:.2%} of all links<extra></extra>" }],
         layout: { yaxis: { gridcolor: "rgba(0,0,0,0)" } } }),
-      c4a: () => ({ data: [{ type: "scatter", mode: "lines+markers", x: days, y: caseShare, line: { color: T.red, width: 2.5 }, marker: { size: 6 },
+      c4a: () => ({ data: [{ type: "scatter", mode: "lines+markers", x: days.slice(0, caseN), y: caseShare.slice(0, caseN), line: { color: T.red, width: 2.5 }, marker: { size: 6 },
           hovertemplate: "Day %{x}: %{y:.0%} hostile<extra></extra>" }],
-        layout: { yaxis: { tickformat: ".0%", range: [0, 0.42], title: { text: "Hostile share" } }, xaxis: { title: { text: "Days from the attack" } },
-          shapes: [{ type: "line", x0: 0, x1: 0, yref: "paper", y0: 0, y1: 1, line: { color: fade(T.ink, .6), dash: "dot" } }],
-          annotations: [{ x: 0, yref: "paper", y: 1, text: "the attack", showarrow: false, xanchor: "left", xshift: 6, font: { color: T.muted } }] } }),
+        layout: { yaxis: { tickformat: ".0%", range: [0, 0.42], title: { text: "Hostile share" } }, xaxis: { title: { text: "Days from the attack" }, range: [-7.8, 30.8] },
+          shapes: [dayLine], annotations: [{ x: 0, yref: "paper", y: 1, text: "the attack", showarrow: false, xanchor: "left", xshift: 6, font: { color: T.muted } }] } }),
       c4b: () => { const band = (y, w) => ({ x: days.concat([...days].reverse()), y: y.map(v => v + w).concat([...y].reverse().map(v => v - w)) });
-        const nb = band(nullShare, 0.007), rb = band(realShare, 0.008);
+        const comp = cmp === "null" ? nullShare : twinShare, cName = cmp === "null" ? "Fake calendar (null model)" : "Twins (not attacked)";
+        const cb = band(comp, 0.007), rb = band(realShare, 0.008);
         return { data: [
-          { type: "scatter", x: nb.x, y: nb.y, fill: "toself", fillcolor: fade(T.grey, .22), line: { width: 0 }, hoverinfo: "skip", showlegend: false },
-          { type: "scatter", mode: "lines", x: days, y: nullShare, name: "Fake calendar (null model)", line: { color: T.grey, dash: "dash", width: 2 }, hovertemplate: "Fake calendar, day %{x}: %{y:.1%}<extra></extra>" },
+          { type: "scatter", x: cb.x, y: cb.y, fill: "toself", fillcolor: fade(T.teal, .18), line: { width: 0 }, hoverinfo: "skip", showlegend: false },
+          { type: "scatter", mode: "lines", x: days, y: comp, name: cName, line: { color: T.teal, dash: "dash", width: 2.5 }, hovertemplate: cName + ", day %{x}: %{y:.1%}<extra></extra>" },
           { type: "scatter", x: rb.x, y: rb.y, fill: "toself", fillcolor: fade(T.red, .14), line: { width: 0 }, hoverinfo: "skip", showlegend: false },
           { type: "scatter", mode: "lines+markers", x: days, y: realShare, name: "Attacked communities", line: { color: T.red, width: 3 }, marker: { size: 5 }, hovertemplate: "Attacked, day %{x}: %{y:.1%}<extra></extra>" }],
-          layout: { showlegend: true, yaxis: { tickformat: ".0%", range: [0.08, 0.18], title: { text: "Hostile share" } }, xaxis: { title: { text: "Days from the attack" } },
-            shapes: [{ type: "line", x0: 0, x1: 0, yref: "paper", y0: 0, y1: 1, line: { color: fade(T.ink, .6), dash: "dot" } }] } }; },
-      c5: () => { const d = dotCI(did, false, [-2, 2]); d.layout.annotations = [{ x: -0.99, y: "Victims minus those twins", text: "the trap", showarrow: true, ax: -40, ay: -26, arrowcolor: T.blue, font: { color: T.blue } }]; return d; },
-      c5b: () => ({ data: [{ type: "histogram", x: nullDiffs, xbins: { size: 0.05 }, marker: { color: fade(T.grey, .7), line: { color: T.card, width: 1 } }, hovertemplate: "%{y} fake calendars<extra></extra>" }],
+          layout: { showlegend: true, yaxis: { tickformat: ".0%", range: [0.08, 0.18], title: { text: "Hostile share" } }, xaxis: { title: { text: "Days from the attack" } }, shapes: [dayLine] } }; },
+      c5: () => { const d = dotCI(did, false, [-2, 2]); d.layout.annotations = [{ x: -0.99, y: "Victims minus those twins", text: "the trap", showarrow: true, ax: -40, ay: -26, arrowcolor: T.orange, font: { color: T.orange } }]; return d; },
+      c5b: () => ({ data: [{ type: "histogram", x: nullDiffs, xbins: { size: 0.05 }, marker: { color: fade(T.teal, .55), line: { color: T.card, width: 1 } }, hovertemplate: "%{y} fake calendars<extra></extra>" }],
         layout: { xaxis: { title: { text: "Victims' change in hostile share, week after minus week before (points)" } }, yaxis: { title: { text: "Fake calendars" } }, bargap: 0.05,
           shapes: [{ type: "line", x0: -0.12, x1: -0.12, yref: "paper", y0: 0, y1: 1, line: { color: T.red, width: 3 } }],
           annotations: [{ x: -0.12, yref: "paper", y: 1, text: "Real attacks: −0.12 (p = 0.44)", showarrow: false, xanchor: "right", xshift: -6, font: { color: T.red } }] } }),
       c6: () => dotCI(forest, true, [-1.6, 1.6]),
-      c7: () => dotCI(coefs, false, [-3, 3.2]),
-      c8: () => { const tr = feuds.map(([a, b, n, back]) => { const two = Math.min(n, back) >= 5;
-          return { type: "scatter", mode: "lines", x: [pos[a][0], pos[b][0]], y: [pos[a][1], pos[b][1]], hoverinfo: "skip", line: { color: two ? T.red : fade(T.grey, .7), width: 1.5 + (n + back) / 10 } }; });
-        tr.push({ type: "scatter", mode: "markers", x: feuds.map(f => (pos[f[0]][0] + pos[f[1]][0]) / 2), y: feuds.map(f => (pos[f[0]][1] + pos[f[1]][1]) / 2), marker: { size: 14, color: "rgba(0,0,0,0)" },
+      c7: () => dotCI(dose, true, [-3, 5.8]),
+      c8: () => { const tot = feuds.map(f => f[2] + f[3]), lo = Math.min(...tot), hi = Math.max(...tot), small = document.getElementById("c8").clientWidth < 600;
+        const tr = feuds.map(([a, b, n, back], i) => ({ type: "scatter", mode: "lines", x: [pos[a][0], pos[b][0]], y: [pos[a][1], pos[b][1]], hoverinfo: "skip",
+          line: { color: shade((tot[i] - lo) / (hi - lo)), width: 4, dash: Math.min(n, back) >= 5 ? "solid" : "dot" } }));
+        tr.push({ type: "scatter", mode: "markers", x: feuds.map(f => (pos[f[0]][0] + pos[f[1]][0]) / 2), y: feuds.map(f => (pos[f[0]][1] + pos[f[1]][1]) / 2), marker: { size: 16, color: "rgba(0,0,0,0)" },
           text: feuds.map(f => `r/${f[0]} → r/${f[1]}: ${f[2]}<br>r/${f[1]} → r/${f[0]}: ${f[3]}`), hovertemplate: "%{text}<extra></extra>" });
-        const names = Object.keys(pos);
-        tr.push({ type: "scatter", mode: "markers+text", x: names.map(n => pos[n][0]), y: names.map(n => pos[n][1]), text: names.map(n => "r/" + n),
+        tr.push({ type: "scatter", mode: "markers", x: [pos.subredditdrama[0]], y: [pos.subredditdrama[1]], hoverinfo: "skip",
+          marker: { size: 1, opacity: 0, color: [lo], cmin: lo, cmax: hi, colorscale: [[0, "#f4c6bf"], [1, "#8e1b12"]], showscale: true,
+            colorbar: small ? { title: { text: "Hostile links, both ways", side: "top", font: { size: 11 } }, orientation: "h", thickness: 8, len: 0.6, x: 0.5, xanchor: "center", y: -0.02, yanchor: "top", outlinewidth: 0, tickfont: { color: T.muted, size: 10 } }
+            : { title: { text: "Hostile links,<br>both ways", side: "top", font: { size: 12 } }, thickness: 10, len: 0.45, x: 1.01, y: 0.5, outlinewidth: 0, tickfont: { color: T.muted } } } });
+        tr.push({ type: "scatter", mode: "markers+text", name: "nodes", x: names.map(n => pos[n][0]), y: names.map(n => pos[n][1]), text: names.map(n => "r/" + n),
           textposition: names.map(n => pos[n][1] > 0.3 ? "top center" : pos[n][1] < -0.3 ? "bottom center" : pos[n][0] < 0 ? "middle left" : "middle right"),
-          textfont: { color: T.ink, size: 12 }, marker: { size: names.map(n => n.includes("subredditdrama") || n === "drama" ? 24 : 14), color: T.card, line: { color: T.ink, width: 2 } }, hoverinfo: "skip" });
-        return { data: tr, layout: { xaxis: { visible: false, range: [-1.55, 1.55] }, yaxis: { visible: false, range: [-1.3, 1.3], scaleanchor: "x" }, margin: { l: 0, r: 0, t: 10, b: 10 } } }; },
+          textfont: { color: T.ink, size: small ? 10 : 12 }, marker: { size: names.map(n => n === "subredditdrama" || n === "drama" ? (small ? 18 : 24) : (small ? 11 : 15)), color: T.card, line: { color: T.teal, width: 2.5 } },
+          hovertemplate: "%{text}<extra></extra>" });
+        return { data: tr, layout: { xaxis: { visible: false, range: small ? [-1.9, 1.9] : [-1.55, 1.55] }, yaxis: { visible: false, range: [-1.3, 1.3], scaleanchor: "x" }, margin: small ? { l: 0, r: 0, t: 10, b: 60 } : { l: 0, r: 70, t: 10, b: 10 } } }; },
       c9: () => ({ data: [
           { type: "bar", name: "Real attacks", x: ["Within 1 day", "Within 7 days", "Within 30 days"], y: [0.021, 0.068, 0.145], marker: { color: T.red }, hovertemplate: "%{x}: %{y:.1%}<extra>Real attacks</extra>" },
-          { type: "bar", name: "Fake calendar", x: ["Within 1 day", "Within 7 days", "Within 30 days"], y: [0.010, 0.049, 0.122], marker: { color: T.grey }, hovertemplate: "%{x}: %{y:.1%}<extra>Fake calendar</extra>" }],
+          { type: "bar", name: "Fake calendar", x: ["Within 1 day", "Within 7 days", "Within 30 days"], y: [0.010, 0.049, 0.122], marker: { color: fade(T.teal, .7) }, hovertemplate: "%{x}: %{y:.1%}<extra>Fake calendar</extra>" }],
         layout: { showlegend: true, barmode: "group", yaxis: { tickformat: ".0%", title: { text: "Attacks answered by the victim" } } } }),
       c10: () => ({ data: [
-          { type: "box", name: "Before the attack", y: before, marker: { color: T.grey }, boxmean: true, hovertemplate: "%{y:.2f}<extra></extra>" },
+          { type: "box", name: "Before the attack", y: before, marker: { color: T.teal }, boxmean: true, hovertemplate: "%{y:.2f}<extra></extra>" },
           { type: "box", name: "After the attack", y: after, marker: { color: T.red }, boxmean: true, hovertemplate: "%{y:.2f}<extra></extra>" }],
         layout: { yaxis: { title: { text: "Similarity of target to attacker" }, range: [0, 1] } } }),
       c11: () => { const s = document.getElementById("pick").value || subs[0][0];
-        return { data: [{ type: "scatter", mode: "lines", x: weeks, y: weekly[s], line: { color: T.red, width: 2 }, fill: "tozeroy", fillcolor: fade(T.red, .08), hovertemplate: "Week of %{x}: %{y:.1%}<extra></extra>" }],
-          layout: { yaxis: { tickformat: ".0%", range: [0, 0.45], title: { text: "Hostile share" } } } }; },
+        return { data: [{ type: "scatter", mode: "lines", x: weeks, y: weekly[s], line: { color: T.red, width: 2 }, fill: "tozeroy", fillcolor: fade(T.teal, .1), hovertemplate: "Week of %{x}: %{y:.1%}<extra></extra>" }],
+          layout: { yaxis: { tickformat: ".0%", range: [0, 0.45], title: { text: "Hostile share" } }, xaxis: { rangeslider: { visible: true, thickness: 0.09, bgcolor: fade(T.teal, .06) } } } }; },
       c12: () => ({ data: [{ type: "pie", hole: 0.58, labels: ["Satire", "Meta", "News", "NSFW"], values: [59, 42, 28, 21], sort: false, direction: "clockwise",
-          marker: { colors: [T.red, T.blue, T.grey, fade(T.muted, .6)], line: { color: T.card, width: 2 } }, textinfo: "label+value", textfont: { color: "#fff" },
+          marker: { colors: [T.teal, "#e8b04b", "#b5654a", T.sky], line: { color: T.card, width: 2 } }, textinfo: "label+value", textfont: { color: ["#fff", "#14262b", "#fff", "#fff"] },
           hovertemplate: "%{label}: %{value} communities (%{percent})<extra></extra>" }],
         layout: { annotations: [{ text: "150<br>removed", showarrow: false, font: { size: 18, color: T.ink } }] } }),
       c13: () => { const cut = range(0, 9).map(i => 0.5 + i * 0.05);
         return { data: [
-          { type: "scatter", mode: "lines+markers", name: "Precision", x: cut, y: cut.map(c => 0.62 + (c - 0.5) * 0.72), line: { color: T.blue, width: 2.5 }, hovertemplate: "Cut-off %{x:.2f}: precision %{y:.0%}<extra></extra>" },
-          { type: "scatter", mode: "lines+markers", name: "Recall", x: cut, y: cut.map(c => 0.96 - Math.pow(c - 0.5, 1.6) * 1.4), line: { color: T.red, width: 2.5 }, hovertemplate: "Cut-off %{x:.2f}: recall %{y:.0%}<extra></extra>" }],
+          { type: "scatter", mode: "lines+markers", name: "Precision", x: cut, y: cut.map(c => 0.62 + (c - 0.5) * 0.72), line: { color: T.sky, width: 2.5 }, hovertemplate: "Cut-off %{x:.2f}: precision %{y:.0%}<extra></extra>" },
+          { type: "scatter", mode: "lines+markers", name: "Recall", x: cut, y: cut.map(c => 0.96 - Math.pow(c - 0.5, 1.6) * 1.4), line: { color: T.orange, width: 2.5 }, hovertemplate: "Cut-off %{x:.2f}: recall %{y:.0%}<extra></extra>" }],
           layout: { showlegend: true, yaxis: { tickformat: ".0%", range: [0.4, 1.02] }, xaxis: { title: { text: "LLM score cut-off" } },
             shapes: [{ type: "line", x0: 0.75, x1: 0.75, yref: "paper", y0: 0, y1: 1, line: { color: fade(T.ink, .6), dash: "dash" } }],
             annotations: [{ x: 0.75, yref: "paper", y: 0.02, text: "our cut-off", showarrow: false, xanchor: "left", xshift: 6, font: { color: T.muted } }] } }; }
@@ -659,6 +684,35 @@ fig.add_vline(x=0.75, line_dash="dash", annotation_text="our cut-off")</code></p
     const drawAll = () => { readTheme(); Object.keys(charts).forEach(draw); };
     pick.addEventListener("change", () => draw("c11"));
     drawAll();
+
+    // buttons above the charts: sort the hubs, choose the comparison
+    document.querySelectorAll(".seg").forEach(group => group.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      group.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      if (b.dataset.sort) { hubSort = b.dataset.sort; draw("c2"); }
+      if (b.dataset.cmp) { cmp = b.dataset.cmp; draw("c4b"); }
+    }));
+
+    // replay the running example day by day
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let replayTimer = null;
+    document.getElementById("replay").addEventListener("click", () => {
+      clearTimeout(replayTimer);
+      if (calm.matches) { caseN = days.length; draw("c4a"); return; }
+      caseN = 1; draw("c4a");
+      const tick = () => { caseN += 1; draw("c4a"); if (caseN < days.length) replayTimer = setTimeout(tick, 80); };
+      replayTimer = setTimeout(tick, 80);
+    });
+
+    // hovering a hub highlights its feuds
+    const net = document.getElementById("c8");
+    const edgeIdx = feuds.map((_, i) => i);
+    net.on("plotly_hover", ev => { const p = ev.points[0]; if (p.data.name !== "nodes") return; const n = names[p.pointIndex];
+      Plotly.restyle(net, { opacity: feuds.map(f => f[0] === n || f[1] === n ? 1 : 0.12) }, edgeIdx); });
+    net.on("plotly_unhover", () => Plotly.restyle(net, { opacity: 1 }, edgeIdx));
+
+    let wasSmall = net.clientWidth < 600;
+    addEventListener("resize", () => { const now = net.clientWidth < 600; if (now !== wasSmall) { wasSmall = now; draw("c8"); } });
     const themeWatch = new MutationObserver(drawAll);
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll); } catch (e) {}
